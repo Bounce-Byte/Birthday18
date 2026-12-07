@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream-bg: #f6f1e7;
+      --cream-card: #faf6ee;
+      --cream-flap: #f2ebe0;
+      --royal-blue: #1a3c78;
+      --cobalt-blue: #2959a8;
+      --sky-blue: #7ba4db;
+      --text-dark: #263147;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #ece5d8 0%, #d8cfc0 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    /* Main Card Stage */
+    .stage {
+      position: relative;
+      width: min(92vw, 410px);
+      height: min(86vh, 660px);
+      perspective: 2000px;
+    }
+
+    .card-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--cream-card);
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(25, 32, 48, 0.25), 0 4px 14px rgba(0,0,0,0.08);
+      overflow: visible;
+    }
+
+    /* =========================================
+       5-PAGE BOOK SYSTEM (INSIDE THE ENVELOPE)
+       ========================================= */
+    .book-wrapper {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--cream-card);
+      z-index: 1;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      background: var(--cream-card);
+      transform-origin: left center;
+      transition: transform 1.4s cubic-bezier(0.25, 1, 0.35, 1), opacity 0.6s ease;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .page.flipped {
+      transform: rotateY(-165deg);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #page-1 { z-index: 6; }
+    #page-2 { z-index: 5; }
+    #page-3 { z-index: 4; }
+    #page-4 { z-index: 3; }
+    #page-5 { z-index: 2; }
+
+    /* Porcelain Blue Floral Corners */
+    .floral-svg {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .floral-top-left { top: -6px; left: -6px; width: 190px; }
+    .floral-top-right { top: -6px; right: -6px; width: 175px; transform: scaleX(-1); }
+    .floral-bottom-left { bottom: -6px; left: -6px; width: 215px; transform: scaleY(-1); }
+    .floral-bottom-right { bottom: -6px; right: -6px; width: 195px; transform: scale(-1, -1); }
+
+    /* =========================================
+       PAGE 1: RECTANGULAR PORTRAIT FRAME
+       ========================================= */
+    .portrait-frame-outer {
+      position: relative;
+      z-index: 3;
+      width: 66%;
+      height: 54%;
+      padding: 6px;
+      border: 1.5px solid var(--cobalt-blue);
+      background: rgba(250, 246, 238, 0.88);
+      box-shadow: 0 8px 24px rgba(26, 60, 120, 0.12);
+    }
+
+    .portrait-frame-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--sky-blue);
+      overflow: hidden;
+      position: relative;
+      background: #eae3d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-1-caption {
+      position: relative;
+      z-index: 3;
+      margin-top: 16px;
+      text-align: center;
+      color: var(--royal-blue);
+    }
+
+    .page-1-caption h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================
+       PAGE 2: OVAL PHOTO FRAME + BIRTHDAY WISHES
+       ========================================= */
+    .oval-photo-frame {
+      width: 155px;
+      height: 195px;
+      border-radius: 50%;
+      padding: 5px;
+      border: 2px solid var(--cobalt-blue);
+      box-shadow: 0 0 0 4px var(--cream-card), 0 0 0 5px var(--sky-blue), 0 10px 25px rgba(26, 60, 120, 0.15);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 3;
+      background: #fff;
+    }
+
+    .oval-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .wishes-box {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 88%;
+      background: rgba(250, 246, 238, 0.92);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(41, 89, 168, 0.22);
+    }
+
+    .wishes-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: var(--royal-blue);
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .wishes-box p {
+      font-size: 0.98rem;
+      line-height: 1.52;
+      color: var(--text-dark);
+      max-height: 165px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* =========================================
+       PAGE 3: "MAY YOUR BEAUTIFUL SMILE NEVER FADE"
+       ========================================= */
+    .quote-card {
+      position: relative;
+      z-index: 3;
+      width: 78%;
+      padding: 36px 24px;
+      background: rgba(250, 246, 238, 0.92);
+      border: 1.5px solid var(--cobalt-blue);
+      box-shadow: 0 10px 28px rgba(26, 60, 120, 0.12);
+      text-align: center;
+    }
+
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--sky-blue);
+      pointer-events: none;
+    }
+
+    .quote-ornament {
+      width: 84px;
+      height: 22px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .quote-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      line-height: 1.32;
+      color: var(--royal-blue);
+      font-weight: 400;
+      margin: 14px 0;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* =========================================
+       PAGES 4 & 5: PORTRAIT VIDEO FRAMES
+       (SIZABLE, NO CAPTIONS, ORNATE EDGES)
+       ========================================= */
+    .portrait-video-frame {
+      position: relative;
+      z-index: 3;
+      width: 62%;
+      aspect-ratio: 9 / 16;
+      max-height: 68%;
+      padding: 7px;
+      background: linear-gradient(145deg, #ffffff 0%, #f3ede2 100%);
+      border: 1.5px solid var(--cobalt-blue);
+      border-radius: 12px;
+      box-shadow:
+        0 0 0 3px var(--cream-card),
+        0 0 0 4.5px var(--sky-blue),
+        0 14px 32px rgba(26, 60, 120, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-video-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(41, 89, 168, 0.35);
+      background: #101726;
+      position: relative;
+    }
+
+    .portrait-video-inner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Decorative Porcelain Edge Filigree on Video Frame Corners */
+    .frame-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .fc-tl { top: -7px; left: -7px; }
+    .fc-tr { top: -7px; right: -7px; transform: scaleX(-1); }
+    .fc-bl { bottom: -7px; left: -7px; transform: scaleY(-1); }
+    .fc-br { bottom: -7px; right: -7px; transform: scale(-1, -1); }
+
+    /* Oval Page Flip Tabs */
+    .flip-tab {
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: linear-gradient(135deg, var(--royal-blue), var(--cobalt-blue));
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 12px 20px 12px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: -4px 6px 16px rgba(26, 60, 120, 0.28);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .flip-tab:hover {
+      transform: translateY(-50%) scale(1.05);
+      background: linear-gradient(135deg, #244f9c, #366cc4);
+    }
+
+    .flip-tab.back-tab {
+      right: auto;
+      left: -14px;
+      padding: 12px 14px 12px 20px;
+      background: linear-gradient(135deg, #4b6594, var(--royal-blue));
+    }
+
+    /* =========================================
+       FOUR-FLAP GATEFOLD ENVELOPE & BOW
+       ========================================= */
+    .envelope-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: auto;
+      perspective: 1800px;
+    }
+
+    .envelope-layer.opened {
+      pointer-events: none;
+    }
+
+    .flap {
+      position: absolute;
+      background: linear-gradient(145deg, #f8f3ea 0%, #ede4d5 100%);
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease 1.7s;
+      backface-visibility: visible;
+    }
+
+    .flap-top {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      z-index: 21;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+    }
+
+    .flap-bottom {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36%;
+      clip-path: polygon(0 100%, 100% 100%, 50% 0);
+      transform-origin: bottom center;
+      z-index: 21;
+      filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.12));
+    }
+
+    .flap-left {
+      top: 0;
+      left: 0;
+      width: 50.3%;
+      height: 100%;
+      transform-origin: left center;
+      z-index: 22;
+      border-right: 1px solid rgba(150, 135, 115, 0.35);
+      box-shadow: 4px 0 18px rgba(45, 36, 26, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 58px 8px 46px 12px;
+    }
+
+    .flap-right {
+      top: 0;
+      right: 0;
+      width: 50.3%;
+      height: 100%;
+      transform-origin: right center;
+      z-index: 22;
+      border-left: 1px solid rgba(150, 135, 115, 0.35);
+      box-shadow: -4px 0 18px rgba(45, 36, 26, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 58px 12px 46px 8px;
+    }
+
+    .flap-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, transparent 49.6%, rgba(145, 130, 110, 0.16) 50%, transparent 50.4%),
+                  linear-gradient(to top right, transparent 49.6%, rgba(145, 130, 110, 0.16) 50%, transparent 50.4%);
+      pointer-events: none;
+    }
+
+    .flap-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom left, transparent 49.6%, rgba(145, 130, 110, 0.16) 50%, transparent 50.4%),
+                  linear-gradient(to top left, transparent 49.6%, rgba(145, 130, 110, 0.16) 50%, transparent 50.4%);
+      pointer-events: none;
+    }
+
+    .cover-title-left, .cover-title-right {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      color: #6e6559;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+      letter-spacing: 0.5px;
+    }
+
+    .tap-prompt-left, .tap-prompt-right {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      color: #857b6e;
+      text-transform: uppercase;
+    }
+
+    .envelope-layer.opened .flap-left {
+      transform: rotateY(-135deg);
+      opacity: 0;
+    }
+    .envelope-layer.opened .flap-right {
+      transform: rotateY(135deg);
+      opacity: 0;
+    }
+    .envelope-layer.opened .flap-top {
+      transform: rotateX(135deg);
+      opacity: 0;
+    }
+    .envelope-layer.opened .flap-bottom {
+      transform: rotateX(-135deg);
+      opacity: 0;
+    }
+
+    .ribbon-band {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #e3e7ed 0%, #c4cad4 45%, #aeb6c4 55%, #d6dbe3 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      z-index: 25;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .envelope-layer.opened .ribbon-band {
+      opacity: 0;
+      transform: translateY(-50%) scaleX(1.06);
+    }
+
+    .bow-trigger {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 165px;
+      height: 120px;
+      z-index: 30;
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      animation: gentlePulse 2.8s infinite ease-in-out;
+    }
+
+    .bow-trigger:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .envelope-layer.opened .bow-trigger {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.035); }
+    }
+
+    /* =========================================
+       REALISTIC IRIDESCENT BLUE BUTTERFLY
+       ========================================= */
+    .butterfly-flight-path {
+      position: absolute;
+      width: 74px;
+      height: 64px;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      top: 85%;
+      left: 105%;
+      transform: scale(0.55) rotate(-35deg);
+    }
+
+    .butterfly-flight-path.flying {
+      animation: naturalFlight 4.6s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+    }
+
+    @keyframes naturalFlight {
+      0% {
+        opacity: 0;
+        top: 88%;
+        left: 108%;
+        transform: scale(0.5) rotate(-42deg);
+      }
+      12% {
+        opacity: 1;
+      }
+      35% {
+        top: 28%;
+        left: 62%;
+        transform: scale(0.95) rotate(-25deg);
+      }
+      62% {
+        top: 52%;
+        left: 14%;
+        transform: scale(0.9) rotate(18deg);
+      }
+      84% {
+        top: 23%;
+        left: 20%;
+        transform: scale(0.84) rotate(24deg);
+      }
+      100% {
+        opacity: 1;
+        top: 24%;
+        left: 18%;
+        transform: scale(0.82) rotate(26deg);
+      }
+    }
+
+    .butterfly-body-bob {
+      width: 100%;
+      height: 100%;
+      perspective: 600px;
+      transform-style: preserve-3d;
+      animation: bodyHover 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bodyHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .wing-left {
+      transform-origin: 50% 50%;
+      animation: flapLeft 0.34s ease-in-out infinite alternate;
+    }
+
+    .wing-right {
+      transform-origin: 50% 50%;
+      animation: flapRight 0.34s ease-in-out infinite alternate;
+    }
+
+    .butterfly-flight-path.landed .wing-left {
+      animation: restLeft 2.4s ease-in-out infinite alternate;
+    }
+    .butterfly-flight-path.landed .wing-right {
+      animation: restRight 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotateY(12deg) rotateZ(-2deg); }
+      100% { transform: rotateY(68deg) rotateZ(4deg); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotateY(-12deg) rotateZ(2deg); }
+      100% { transform: rotateY(-68deg) rotateZ(-4deg); }
+    }
+
+    @keyframes restLeft {
+      0% { transform: rotateY(14deg); }
+      100% { transform: rotateY(42deg); }
+    }
+
+    @keyframes restRight {
+      0% { transform: rotateY(-14deg); }
+      100% { transform: rotateY(-42deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage">
+    <div class="card-container">
+
+      <!-- =========================================
+           5 BOOK PAGES (REVEALED AFTER OPENING)
+           ========================================= -->
+      <div class="book-wrapper">
+
+        <!-- PAGE 1: MAIN BLUE FLORAL PORTRAIT FRAME + HAPPY BIRTHDAY -->
+        <div class="page" id="page-1">
+          <div class="floral-layer"></div>
+
+          <div class="portrait-frame-outer">
+            <div class="portrait-frame-inner">
+              <!-- PUT YOUR 1ST .JPEG FILENAME BELOW -->
+              <img src="image-1.jpeg" alt="Birthday Portrait" />
+            </div>
+          </div>
+
+          <div class="page-1-caption">
+            <h2>Happy Birthday</h2>
+          </div>
+
+          <button class="flip-tab" onclick="flipTo(2)">Flip &rarr;</button>
+        </div>
+
+        <!-- PAGE 2: OVAL PHOTO FRAME + BIRTHDAY WISHES -->
+        <div class="page" id="page-2">
+          <div class="floral-layer"></div>
+
+          <div class="oval-photo-frame">
+            <!-- PUT YOUR 2ND .JPEG FILENAME BELOW -->
+            <img src="image-2.jpeg" alt="Special Memory" />
+          </div>
+
+          <div class="wishes-box">
+            <h3>For You, Today &amp; Always</h3>
+            <p>
+              Wishing you a birthday filled with the same warmth, grace, and brightness you bring into every space you enter. May this new year bring you peace, endless reasons to smile, and every good thing your heart is quietly wishing for. Have the most wonderful day!
+            </p>
+          </div>
+
+          <button class="flip-tab back-tab" onclick="flipTo(1)">&larr; Back</button>
+          <button class="flip-tab" onclick="flipTo(3)">Flip &rarr;</button>
+        </div>
+
+        <!-- PAGE 3: "MAY YOUR BEAUTIFUL SMILE NEVER FADE" -->
+        <div class="page" id="page-3">
+          <div class="floral-layer"></div>
+
+          <div class="quote-card">
+            <!-- Top Ornamental Flourish -->
+            <svg class="quote-ornament" viewBox="0 0 120 30">
+              <path d="M10,18 Q35,4 60,15 Q85,4 110,18" fill="none" stroke="#2959a8" stroke-width="1.3" />
+              <circle cx="60" cy="15" r="3" fill="#1a3c78" />
+              <circle cx="38" cy="11" r="1.8" fill="#7ba4db" />
+              <circle cx="82" cy="11" r="1.8" fill="#7ba4db" />
+            </svg>
+
+            <h2 class="quote-text">May your beautiful smile never fade</h2>
+
+            <!-- Bottom Ornamental Flourish -->
+            <svg class="quote-ornament" viewBox="0 0 120 30">
+              <path d="M10,12 Q35,26 60,15 Q85,26 110,12" fill="none" stroke="#2959a8" stroke-width="1.3" />
+              <circle cx="60" cy="15" r="3" fill="#1a3c78" />
+              <circle cx="38" cy="19" r="1.8" fill="#7ba4db" />
+              <circle cx="82" cy="19" r="1.8" fill="#7ba4db" />
+            </svg>
+          </div>
+
+          <button class="flip-tab back-tab" onclick="flipTo(2)">&larr; Back</button>
+          <button class="flip-tab" onclick="flipTo(4)">Flip &rarr;</button>
+        </div>
+
+        <!-- PAGE 4: VIDEO 1 (PORTRAIT FRAME, ORNATE EDGES, NO CAPTION) -->
+        <div class="page" id="page-4">
+          <div class="floral-layer"></div>
+
+          <div class="portrait-video-frame">
+            <div class="video-edge-design"></div>
+            <div class="portrait-video-inner">
+              <!-- PUT YOUR 1ST VIDEO FILENAME BELOW -->
+              <video id="vid-1" controls playsinline preload="metadata">
+                <source src="video-1.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          <button class="flip-tab back-tab" onclick="flipTo(3)">&larr; Back</button>
+          <button class="flip-tab" onclick="flipTo(5)">Flip &rarr;</button>
+        </div>
+
+        <!-- PAGE 5: VIDEO 2 (PORTRAIT FRAME, ORNATE EDGES, NO CAPTION) -->
+        <div class="page" id="page-5">
+          <div class="floral-layer"></div>
+
+          <div class="portrait-video-frame">
+            <div class="video-edge-design"></div>
+            <div class="portrait-video-inner">
+              <!-- PUT YOUR 2ND VIDEO FILENAME BELOW -->
+              <video id="vid-2" controls playsinline preload="metadata">
+                <source src="video-2.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          <button class="flip-tab back-tab" onclick="flipTo(4)">&larr; Back</button>
+        </div>
+
+      </div>
+
+      <!-- =========================================
+           REALISTIC IRIDESCENT BLUE BUTTERFLY
+           ========================================= -->
+      <div class="butterfly-flight-path" id="butterfly">
+        <div class="butterfly-body-bob">
+          <svg viewBox="0 0 200 170" width="100%" height="100%" style="overflow: visible;">
+            <defs>
+              <radialGradient id="morphoFore" cx="35%" cy="45%" r="70%">
+                <stop offset="0%" stop-color="#8be0ff" />
+                <stop offset="35%" stop-color="#1d74e8" />
+                <stop offset="78%" stop-color="#0e3b8c" />
+                <stop offset="94%" stop-color="#09152b" />
+                <stop offset="100%" stop-color="#050a14" />
+              </radialGradient>
+              <radialGradient id="morphoHind" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#69d2ff" />
+                <stop offset="45%" stop-color="#1962c9" />
+                <stop offset="82%" stop-color="#0b2d6e" />
+                <stop offset="95%" stop-color="#081224" />
+                <stop offset="100%" stop-color="#040812" />
+              </radialGradient>
+              <filter id="wingShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="2" dy="6" stdDeviation="4" flood-color="#0a1936" flood-opacity="0.32" />
+              </filter>
+            </defs>
+
+            <!-- LEFT WINGS -->
+            <g class="wing-left" filter="url(#wingShadow)">
+              <path d="M98,86 C75,84 35,96 28,122 C23,140 44,156 68,154 C86,152 96,125 99,96 Z"
+                    fill="url(#morphoHind)" stroke="#071124" stroke-width="1.5" />
+              <path d="M97,90 Q65,105 34,124 M97,93 Q70,122 50,147 M98,95 Q84,128 73,150"
+                    stroke="#061430" stroke-width="1.1" fill="none" opacity="0.65" />
+              <circle cx="31" cy="126" r="1.4" fill="#e8f6ff" />
+              <circle cx="38" cy="141" r="1.4" fill="#e8f6ff" />
+              <circle cx="53" cy="151" r="1.3" fill="#e8f6ff" />
+
+              <path d="M98,82 C80,52 36,16 12,24 C-2,29 6,62 24,82 C44,98 78,94 98,87 Z"
+                    fill="url(#morphoFore)" stroke="#071124" stroke-width="1.6" />
+              <path d="M96,82 Q55,48 16,28 M95,84 Q52,64 18,56 M96,85 Q62,80 32,82"
+                    stroke="#07193d" stroke-width="1.2" fill="none" opacity="0.7" />
+              <path d="M72,56 Q48,38 24,33" stroke="#b8eeff" stroke-width="1.4" fill="none" opacity="0.55" />
+              <circle cx="13" cy="31" r="1.5" fill="#e8f6ff" />
+              <circle cx="11" cy="46" r="1.4" fill="#e8f6ff" />
+              <circle cx="16" cy="63" r="1.3" fill="#e8f6ff" />
+            </g>
+
+            <!-- RIGHT WINGS -->
+            <g class="wing-right" filter="url(#wingShadow)">
+              <path d="M102,86 C125,84 165,96 172,122 C177,140 156,156 132,154 C114,152 104,125 101,96 Z"
+                    fill="url(#morphoHind)" stroke="#071124" stroke-width="1.5" />
+              <path d="M103,90 Q135,105 166,124 M103,93 Q130,122 150,147 M102,95 Q116,128 127,150"
+                    stroke="#061430" stroke-width="1.1" fill="none" opacity="0.65" />
+              <circle cx="169" cy="126" r="1.4" fill="#e8f6ff" />
+              <circle cx="162" cy="141" r="1.4" fill="#e8f6ff" />
+              <circle cx="147" cy="151" r="1.3" fill="#e8f6ff" />
+
+              <path d="M102,82 C120,52 164,16 188,24 C202,29 194,62 176,82 C156,98 122,94 102,87 Z"
+                    fill="url(#morphoFore)" stroke="#071124" stroke-width="1.6" />
+              <path d="M104,82 Q145,48 184,28 M105,84 Q148,64 182,56 M104,85 Q138,80 168,82"
+                    stroke="#07193d" stroke-width="1.2" fill="none" opacity="0.7" />
+              <path d="M128,56 Q152,38 176,33" stroke="#b8eeff" stroke-width="1.4" fill="none" opacity="0.55" />
+              <circle cx="187" cy="31" r="1.5" fill="#e8f6ff" />
+              <circle cx="189" cy="46" r="1.4" fill="#e8f6ff" />
+              <circle cx="184" cy="63" r="1.3" fill="#e8f6ff" />
+            </g>
+
+            <!-- BODY & ANTENNAE -->
+            <g>
+              <ellipse cx="100" cy="83" rx="3.4" ry="11" fill="#121824" />
+              <ellipse cx="100" cy="105" rx="2.5" ry="14" fill="#1b2436" />
+              <circle cx="100" cy="70" r="3.2" fill="#0d131f" />
+              <path d="M98,68 Q90,50 82,45" stroke="#121824" stroke-width="1.3" fill="none" stroke-linecap="round" />
+              <circle cx="82" cy="45" r="1.4" fill="#121824" />
+              <path d="M102,68 Q110,50 118,45" stroke="#121824" stroke-width="1.3" fill="none" stroke-linecap="round" />
+              <circle cx="118" cy="45" r="1.4" fill="#121824" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================
+           FOUR-FLAP GATEFOLD ENVELOPE & BOW COVER
+           ========================================= -->
+      <div class="envelope-layer" id="envelope">
+        <div class="flap flap-top"></div>
+        <div class="flap flap-bottom"></div>
+
+        <div class="flap flap-left">
+          <span class="cover-title-left">Happy</span>
+          <span class="tap-prompt-left">Tap To</span>
+        </div>
+
+        <div class="flap flap-right">
+          <span class="cover-title-right">Birthday</span>
+          <span class="tap-prompt-right">Open</span>
+        </div>
+
+        <div class="ribbon-band"></div>
+
+        <button class="bow-trigger" id="bowBtn" aria-label="Open Birthday Card" onclick="openCard()">
+          <svg viewBox="0 0 220 160" width="100%" height="100%">
+            <defs>
+              <linearGradient id="satinLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f2f4f8" />
+                <stop offset="45%" stop-color="#cfd5df" />
+                <stop offset="80%" stop-color="#9ca4b3" />
+                <stop offset="100%" stop-color="#dce1e9" />
+              </linearGradient>
+              <linearGradient id="satinFold" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b94a4" />
+                <stop offset="50%" stop-color="#bcc3cf" />
+                <stop offset="100%" stop-color="#eef1f6" />
+              </linearGradient>
+              <filter id="bowDropShadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2c3342" flood-opacity="0.32" />
+              </filter>
+            </defs>
+
+            <g filter="url(#bowDropShadow)">
+              <path d="M104,82 L58,144 L76,138 L86,152 L110,88 Z" fill="url(#satinFold)" />
+              <path d="M116,82 L162,144 L144,138 L134,152 L110,88 Z" fill="url(#satinLight)" />
+              <path d="M105,76 C68,38 24,42 26,74 C28,104 72,96 105,84 Z" fill="url(#satinFold)" />
+              <path d="M104,78 C72,48 34,52 36,74 C38,94 74,88 104,82 Z" fill="url(#satinLight)" />
+              <path d="M115,76 C152,38 196,42 194,74 C192,104 148,96 115,84 Z" fill="url(#satinFold)" />
+              <path d="M116,78 C148,48 186,52 184,74 C182,94 146,88 116,82 Z" fill="url(#satinLight)" />
+              <rect x="98" y="67" width="24" height="24" rx="7" fill="url(#satinLight)" stroke="#9aa2b0" stroke-width="0.8" />
+              <path d="M101,73 Q110,76 119,73 M101,84 Q110,81 119,84" stroke="#858e9e" stroke-width="1" fill="none" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+  </div>
+    </div>
+  </div>
+
+  <!-- PUT THIS <audio> TAG RIGHT HERE, ABOVE <script> -->
+  <audio id="bg-music" preload="auto" loop>
+    <source src="rewrite-the-stars.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // Inject Porcelain Blue Floral Corners onto All 5 Pages
+    const floralArt = `
+      <svg class="floral-svg floral-top-left" viewBox="0 0 220 220">
+        <defs>
+          <radialGradient id="blueRose1" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#89b4eb" />
+            <stop offset="55%" stop-color="#2959a8" />
+            <stop offset="100%" stop-color="#142d5c" />
+          </radialGradient>
+          <radialGradient id="blueRose2" cx="45%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#b5d3f7" />
+            <stop offset="60%" stop-color="#3c73c7" />
+            <stop offset="100%" stop-color="#193973" />
+          </radialGradient>
+        </defs>
+        <path d="M15,180 Q45,110 120,45 M25,130 Q75,85 165,28 M55,20 Q95,45 140,18" stroke="#2c569c" stroke-width="1.4" fill="none" opacity="0.7" />
+        <path d="M42,125 C22,115 18,95 38,98 C50,100 48,118 42,125 Z" fill="#3a6cb8" opacity="0.82" />
+        <path d="M78,82 C62,62 72,44 88,58 C96,66 86,78 78,82 Z" fill="#23498a" opacity="0.88" />
+        <path d="M118,48 C112,26 128,16 136,34 C140,44 126,48 118,48 Z" fill="#4f82cc" opacity="0.8" />
+        <path d="M32,162 C12,158 10,140 28,142 C38,144 36,156 32,162 Z" fill="#23498a" opacity="0.78" />
+        <g transform="translate(52, 54)">
+          <circle cx="0" cy="0" r="26" fill="url(#blueRose1)" />
+          <path d="M-18,-6 C-12,-22 12,-22 18,-6 C22,8 8,20 -6,18 C-20,16 -22,2 -18,-6 Z" fill="none" stroke="#dbeaff" stroke-width="1.2" opacity="0.75" />
+          <path d="M-10,-4 C-6,-13 8,-13 11,-4 C13,5 4,12 -4,10 C-12,8 -13,0 -10,-4 Z" fill="none" stroke="#eef5ff" stroke-width="1.2" opacity="0.85" />
+          <circle cx="0" cy="0" r="4" fill="#10244a" />
+        </g>
+        <g transform="translate(96, 30)">
+          <circle cx="0" cy="0" r="19" fill="url(#blueRose2)" />
+          <path d="M-12,-3 C-8,-14 8,-14 12,-3 C14,6 5,14 -4,12" fill="none" stroke="#eef5ff" stroke-width="1.1" opacity="0.8" />
+        </g>
+        <g transform="translate(26, 98)">
+          <circle cx="0" cy="0" r="17" fill="url(#blueRose2)" />
+          <path d="M-10,-2 C-6,-12 7,-12 10,-2" fill="none" stroke="#eef5ff" stroke-width="1.1" opacity="0.8" />
+        </g>
+      </svg>
+
+      <svg class="floral-svg floral-bottom-left" viewBox="0 0 220 220">
+        <path d="M12,190 Q55,115 145,42 M30,145 Q88,92 185,32" stroke="#2c569c" stroke-width="1.5" fill="none" opacity="0.75" />
+        <path d="M48,132 C26,122 22,100 44,104 C56,106 54,124 48,132 Z" fill="#23498a" opacity="0.88" />
+        <path d="M92,88 C74,66 86,46 102,62 C110,70 100,82 92,88 Z" fill="#3a6cb8" opacity="0.85" />
+        <path d="M138,54 C130,30 148,20 156,38 C160,48 146,54 138,54 Z" fill="#5e91db" opacity="0.8" />
+        <g transform="translate(58, 58)">
+          <circle cx="0" cy="0" r="30" fill="url(#blueRose1)" />
+          <path d="M-20,-8 C-14,-25 14,-25 20,-8 C25,10 10,24 -8,21 C-23,18 -25,2 -20,-8 Z" fill="none" stroke="#dbeaff" stroke-width="1.3" opacity="0.8" />
+          <path d="M-11,-4 C-7,-14 9,-14 12,-4 C14,6 5,13 -5,11" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85" />
+          <circle cx="0" cy="0" r="4.5" fill="#0d1e40" />
+        </g>
+        <g transform="translate(108, 36)">
+          <circle cx="0" cy="0" r="21" fill="url(#blueRose2)" />
+          <path d="M-13,-4 C-8,-16 9,-16 13,-4 C15,7 5,15 -5,13" fill="none" stroke="#eef5ff" stroke-width="1.2" opacity="0.85" />
+        </g>
+        <g transform="translate(28, 108)">
+          <circle cx="0" cy="0" r="19" fill="url(#blueRose1)" />
+        </g>
+      </svg>
+
+      <svg class="floral-svg floral-top-right" viewBox="0 0 220 220">
+        <path d="M20,165 Q55,95 130,38" stroke="#2c569c" stroke-width="1.3" fill="none" opacity="0.68" />
+        <path d="M55,108 C38,98 34,82 50,84 C60,86 58,100 55,108 Z" fill="#3a6cb8" opacity="0.8" />
+        <g transform="translate(48, 48)">
+          <circle cx="0" cy="0" r="22" fill="url(#blueRose2)" />
+          <path d="M-14,-5 C-9,-17 9,-17 14,-5 C17,7 6,16 -6,14" fill="none" stroke="#eef5ff" stroke-width="1.1" opacity="0.85" />
+        </g>
+      </svg>
+
+      <svg class="floral-svg floral-bottom-right" viewBox="0 0 220 220">
+        <path d="M20,175 Q60,105 140,42" stroke="#2c569c" stroke-width="1.4" fill="none" opacity="0.7" />
+        <path d="M62,115 C44,104 40,86 58,90 C68,92 66,108 62,115 Z" fill="#23498a" opacity="0.85" />
+        <g transform="translate(52, 52)">
+          <circle cx="0" cy="0" r="24" fill="url(#blueRose1)" />
+          <path d="M-15,-5 C-10,-18 10,-18 15,-5 C18,8 7,17 -6,15" fill="none" stroke="#dbeaff" stroke-width="1.2" opacity="0.8" />
+        </g>
+      </svg>
+    `;
+
+    document.querySelectorAll('.floral-layer').forEach(layer => {
+      layer.innerHTML = floralArt;
+    });
+
+    // Inject Ornate Blue Corner Filigree onto Both Video Frames
+    const cornerFiligree = `
+      <svg viewBox="0 0 40 40" width="100%" height="100%">
+        <path d="M4,34 L4,10 Q4,4 10,4 L34,4" fill="none" stroke="#1a3c78" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M9,28 L9,13 Q9,9 13,9 L28,9" fill="none" stroke="#7ba4db" stroke-width="1.2" stroke-linecap="round" />
+        <circle cx="11" cy="11" r="3" fill="#2959a8" />
+        <circle cx="19" cy="6" r="1.6" fill="#1a3c78" />
+        <circle cx="6" cy="19" r="1.6" fill="#1a3c78" />
+      </svg>
+    `;
+
+    document.querySelectorAll('.video-edge-design').forEach(box => {
+      box.innerHTML = `
+        <div class="frame-corner fc-tl">${cornerFiligree}</div>
+        <div class="frame-corner fc-tr">${cornerFiligree}</div>
+        <div class="frame-corner fc-bl">${cornerFiligree}</div>
+        <div class="frame-corner fc-br">${cornerFiligree}</div>
+      `;
+    });
+
+    // Open Envelope Sequence
+    // Open Envelope Sequence
+    let isOpened = false;
+    function openCard() {
+      if (isOpened) return;
+      isOpened = true;
+
+      const envelope = document.getElementById('envelope');
+      const butterfly = document.getElementById('butterfly');
+      const bgMusic = document.getElementById('bg-music');
+
+      if (bgMusic) {
+        bgMusic.volume = 0.35;
+        bgMusic.play().catch(() => {});
+      }
+
+      envelope.classList.add('opened');
+
+      setTimeout(() => {
+        butterfly.classList.add('flying');
+      }, 950);
+
+      setTimeout(() => {
+        butterfly.classList.add('landed');
+      }, 5550);
+    }
+
+    // 5-Page Book Flip Navigation (Pauses Videos Automatically on Page Change)
+    function flipTo(targetPage) {
+      const v1 = document.getElementById('vid-1');
+      const v2 = document.getElementById('vid-2');
+      if (v1) v1.pause();
+      if (v2) v2.pause();
+
+      for (let i = 1; i <= 4; i++) {
+        const pageEl = document.getElementById('page-' + i);
+        if (i < targetPage) {
+          pageEl.classList.add('flipped');
+        } else {
+          pageEl.classList.remove('flipped');
+        }
+      }
+    }
+    // Pause Background Music When a Video Plays; Resume When Paused
+    const bgMusic = document.getElementById('bg-music');
+    const vid1 = document.getElementById('vid-1');
+    const vid2 = document.getElementById('vid-2');
+
+    [vid1, vid2].forEach(vid => {
+      if (!vid || !bgMusic) return;
+      vid.addEventListener('play', () => {
+        bgMusic.pause();
+      });
+      vid.addEventListener('pause', () => {
+        if (isOpened) {
+          bgMusic.play().catch(() => {});
+        }
+      });
+    });
+  </script>
+  </script>
+</body>
+</html>
